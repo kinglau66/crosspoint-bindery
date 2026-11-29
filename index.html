@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#faf8f0" />
+    <title>CrossPoint Bindery</title>
+  </head>
+  <body>
+    <header><b>▥ &nbsp; CrossPoint Bindery</b><span>TXT → EPUB</span></header>
+    <main>
+      <h1>Bind a book.</h1>
+      <p class="lead">
+        Turn a plain-text novel into an EPUB for your CrossPoint reader. Your
+        manuscript stays on this device.
+      </p>
+      <label class="source"
+        >Manuscript<input type="file" id="file" accept=".txt,text/plain"
+      /></label>
+      <section id="editor" hidden>
+        <h2>Manuscript</h2>
+        <div class="grid">
+          <label>Title<input id="title" maxlength="200" /></label
+          ><label>Author<input id="author" /></label
+          ><label
+            >Language<input
+              id="lang"
+              list="languages"
+              value="zh"
+              maxlength="40"
+            /><datalist id="languages">
+              <option>zh</option>
+              <option>en</option>
+            </datalist></label
+          ><label
+            >Encoding<select id="encoding">
+              <option value="">Automatic</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Custom heading pattern<input
+            id="regex"
+            placeholder="Use built-in Chinese and English headings"
+        /></label>
+        <h3>Decoded sample <small id="detected"></small></h3>
+        <pre id="sample"></pre>
+        <h2 id="count">Chapters</h2>
+        <div id="chapters"></div>
+        <details>
+          <summary>Book settings</summary>
+          <div class="grid">
+            <label
+              >Split preset<select id="preset">
+                <option>CrossPoint Safe</option>
+                <option>Standard / Unsplit</option>
+              </select></label
+            ><label
+              >Paragraph indent (em)<input
+                id="indent"
+                type="number"
+                min="0"
+                max="8"
+                step=".1"
+                value="2" /></label
+            ><label
+              >Paragraph spacing (em)<input
+                id="spacing"
+                type="number"
+                min="0"
+                max="8"
+                step=".1"
+                value=".4" /></label
+            ><label
+              >Cover image<input
+                type="file"
+                id="cover"
+                accept="image/*" /></label
+            ><label
+              >Cover size<select id="model">
+                <option>X4 · 480 × 800</option>
+                <option>X3 · 528 × 792</option>
+              </select></label
+            ><label><input type="checkbox" id="gray" /> Grayscale cover</label>
+          </div>
+        </details>
+        <button id="build">Build EPUB</button>
+      </section>
+      <p role="status" id="status"></p>
+      <section id="delivery" hidden>
+        <h2>Your EPUB</h2>
+        <a id="download" class="action">Download EPUB</a>
+        <button id="sd" hidden>Save to microSD folder</button>
+      </section>
+      <details>
+        <summary>Reader connection</summary>
+        <div class="grid">
+          <label>Device address<input id="base" /></label
+          ><label>Destination folder<input id="dir" /></label>
+        </div>
+        <button id="test">Test connection</button>
+        <button id="send" disabled>Send to reader</button>
+        <a id="manager" target="_blank" rel="noopener">Open file manager ↗</a>
+        <p id="network" role="status"></p>
+      </details>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

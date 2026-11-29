@@ -1,0 +1,137 @@
+:root {
+  font-family: "Source Sans 3", system-ui, sans-serif;
+  color: #28372e;
+  background: #faf8f0;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #c7cabb;
+  padding: 20px max(5vw, 24px);
+}
+header b {
+  font:
+    bold 23px Georgia,
+    serif;
+}
+header span,
+small {
+  font: 12px monospace;
+  letter-spacing: 0.05em;
+}
+main {
+  max-width: 850px;
+  padding: 44px 24px 70px;
+  margin: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+}
+h1 {
+  font-size: clamp(48px, 8vw, 78px);
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+h2 {
+  font-size: 30px;
+}
+.lead {
+  font-size: 18px;
+  line-height: 1.6;
+  max-width: 600px;
+}
+.source {
+  background: #e4ecdf;
+  padding: 26px;
+  border: 1px dashed #748b76;
+  border-radius: 6px;
+  margin: 28px 0;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+}
+input:not([type="checkbox"]),
+select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #a8b1a3;
+  border-radius: 4px;
+  background: #fffefa;
+  color: inherit;
+  margin: 6px 0 12px;
+  font: inherit;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 16px;
+}
+button,
+.action {
+  background: #2d5343;
+  color: white;
+  border: 0;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.45;
+}
+a {
+  color: #2d5343;
+}
+details {
+  margin: 22px 0;
+  border-block-start: 1px solid #c7cabb;
+  padding-top: 16px;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 14px;
+}
+pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 250px;
+  padding: 16px;
+  background: #efede4;
+  font:
+    16px/1.6 Georgia,
+    serif;
+}
+#chapters {
+  max-height: 360px;
+  overflow: auto;
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+.row small {
+  font-size: 11px;
+}
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 1fr auto;
+  }
+  .row input {
+    grid-column: 1/-1;
+  }
+}
